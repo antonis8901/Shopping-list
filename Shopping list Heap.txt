@@ -1,0 +1,71 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Order {
+private:
+    float price;
+    float tax{0.07};
+    float overweight;
+public:
+    //Order()//Constructor
+    //   :price(100), tax(0.07), overweight() {
+    //    cout <<"Object created"<<endl;
+    //}
+    Order(float price_local,float overweight_local)//Constructor
+        :price(price_local),overweight(overweight_local) {
+        cout <<"Object created with new user's data"<<endl;
+    }
+    ~Order() {//Destructor
+        cout <<"Object destroyed"<<endl;}
+    float getPrice() {
+        if (price >100){
+            tax*=2;
+            cout<<"Due to high price,tax is increased to : "<<tax<<"%"<<endl;
+            price=price+(price*tax);
+        }else {
+            cout<<"Standard tax rate : "<<tax*100<<"%"<<endl;
+            price=price+(price*tax);
+        }
+        if(overweight>4.9){
+            price+=10.0;
+            cout<<"Added weight charges : +10"<<endl;
+        }
+        else {
+            cout<<"No extra weight charges"<<endl;
+
+        }
+        return price;
+    }
+            //Order *newOrder=new Order();
+            //delete newOrder;
+
+        };
+
+
+
+int main() {
+    vector <Order *> orders;//vector of pointers
+    float price{0},overweight{0};
+    while (true){
+        cout<<"Enter Price : ";
+        cin>>price;
+        if (price==0) {
+            cout<<"Exiting.....";
+            break;
+        }
+        cout<<"Enter Weight : ";
+        cin>>overweight;
+
+        Order *newOrder = new Order(price,overweight);//create new Order object with pointer
+        price=newOrder->getPrice();//call method on what newOrder points to
+        cout<<"Total price is : "<<price<<endl;
+        orders.push_back(newOrder);//puts new Order object within the vector
+            }
+        for (auto order : orders) {
+            cout<<order->getPrice()<<" ";
+        delete order;
+    }
+    orders.clear();//vector cleanup
+    return 0;
+        }

@@ -1,0 +1,86 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+class Order {
+private:
+    double price{0};
+    double tax{0.07};
+    double big_package{0};
+public:
+    Order(double price_local, double big_package_local)//constructor
+        :price(price_local),big_package(big_package_local) {
+        cout<<"Order Constructor"<<endl;
+    }
+    double order_process() {
+        if (price>100) {
+            tax=tax*2;
+            //tax=price*tax;
+            cout<<"Due to high price,tax is increased to : "<<tax<<"%"<<endl;
+            price=price+(price*tax);
+        }   else  {
+            //price=price+(price*tax);
+            cout<<"Standard tax rate : "<<tax<<endl;
+            price=price+(price*tax);
+        }
+        if (big_package>4.9) {
+            price+=10.0;
+            cout<<"Added weight charges : +10"<<endl;
+        }
+        else {
+            cout<<"No added weight charges"<<endl;
+        }
+        return price;
+    }
+
+    double getPrice() {
+        cout << "Order price : " << price << endl;
+        return price;
+    }
+    void display(int id) {
+        cout<<"Order ID"<<id<<endl;
+        cout<<"Price : "<<price<<endl;
+        cout<<"Tax : "<<tax<<endl;
+        cout<<"Weight : "<<big_package<<endl;
+    }
+};
+
+
+
+
+
+
+    int main() {
+        int order_id{0},answer{0};
+        double price_local{0},big_package_local{0};
+        vector<Order> orders;
+
+        cout << "Welcome to Order System!" << endl;
+        while (true) {
+            order_id++;
+            cout << "Please enter price: ";
+            cin >> price_local;
+            //cout << "Please enter tax: ";
+            //cin >> tax_local;
+            cout << "How heavy is your pacakge : ";
+            cin >> big_package_local;
+            cout << "Order ID: " << order_id << endl;
+            Order new_order  (price_local, big_package_local);
+            new_order.order_process();
+            orders.push_back(new_order);
+            new_order.display(order_id);
+            //new_order.getPrice();
+            //cout<<orders[order_id].getPrice();
+            cout<<"Would you like to add another order : ";
+            cin>>answer;
+            if (answer==1) break;
+        }
+        cout<<"Information of all orders: "<<endl;
+        for (auto order : orders) {
+            order.display(order_id);
+        }
+    }
+//for (size_t i = 0; i < orders.size(); ++i) {
+///    orders[i].display(i + 1);
+//}
